@@ -6,7 +6,7 @@ import pandas as pd
 # ⚖️ GLOBAL BRANDING & GLOBAL CONFIG
 # ---------------------------------------------------
 st.set_page_config(
-    page_title="Auditly AI | Enterprise Intelligence Hub",
+    page_title="PropLexis | Enterprise Intelligence Hub",
     page_icon="⚖️",
     layout="wide"
 )
@@ -72,7 +72,7 @@ with st.sidebar:
     st.markdown("""
     <div style="text-align: center; padding: 10px 0;">
         <img src="https://img.icons8.com/nolan/96/scale.png" style="width:65px; filter: drop-shadow(0 0 10px #00F0FF);">
-        <div style="font-size: 24px; font-weight: 800; color: #00F0FF; letter-spacing: 1px; margin-top:10px;">Auditly AI</div>
+        <div style="font-size: 24px; font-weight: 800; color: #00F0FF; letter-spacing: 1px; margin-top:10px;">PropLexis</div>
         <div style="font-size: 12px; color: #94a3b8; font-family: monospace;">Enterprise Suite</div>
     </div>
     """, unsafe_allow_html=True)
@@ -124,7 +124,7 @@ col_left, col_right = st.columns([1, 1], gap="large")
 with col_left:
     st.markdown('<div class="metric-card" style="border-color: rgba(138, 43, 226, 0.4);">', unsafe_allow_html=True)
     st.markdown("<h3 style='color:#00F0FF; margin-top:0; font-weight:700;'>⚖️ Smart Legal Compliance</h3>", unsafe_allow_html=True)
-    st.write("Auditly AI uses decentralized Django endpoints to parse incoming financial and legal structures, ensuring full sandboxed validation against active compliance matrix grids.")
+    st.write("PropLexis uses decentralized Django endpoints to parse incoming financial and legal structures, ensuring full sandboxed validation against active compliance matrix grids.")
     
     # Simple File Uploader Element
     uploaded_file = st.file_uploader("Upload Target PDF Layout Document", type="pdf", label_visibility="collapsed")
