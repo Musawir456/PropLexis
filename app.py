@@ -377,8 +377,6 @@ EM='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d=
 
 GROQ_MODELS = [
     "llama-3.1-8b-instant",
-    "llama-3.3-70b-versatile",
-    "gemma2-9b-it",
 ]
 
 # ── HELPERS ───────────────────────────────────────────────────────────────────
