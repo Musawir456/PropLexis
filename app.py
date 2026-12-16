@@ -1,6 +1,6 @@
 import os
 import streamlit as st
-import json, io
+import json, io, requests
 from datetime import datetime
 from langchain_groq import ChatGroq
 from PyPDF2 import PdfReader
@@ -375,10 +375,6 @@ html,body,[data-testid="stAppViewContainer"]{
 # ── SVG ICONS ─────────────────────────────────────────────────────────────────
 EM='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>'
 
-GROQ_MODELS = [
-    "llama-3.1-8b-instant",
-]
-
 # ── HELPERS ───────────────────────────────────────────────────────────────────
 def extract_text(file):
     if file.name.lower().endswith(".pdf"):
@@ -395,12 +391,37 @@ def get_api_key():
     env_key = os.getenv("GROQ_API_KEY", "").strip()
     return env_key if env_key else None
 
+def get_candidate_models(api_key):
+    fallback_list = [
+        "llama-3.3-70b-versatile",
+        "llama-3.1-8b-instant",
+    ]
+    try:
+        r = requests.get(
+            "https://api.groq.com/openai/v1/models",
+            headers={"Authorization": f"Bearer {api_key}"},
+            timeout=10
+        )
+        if r.status_code == 200:
+            data = r.json().get("data", [])
+            live_ids = [m.get("id") for m in data if m.get("id")]
+            ordered = [m for m in fallback_list if m in live_ids]
+            for mid in live_ids:
+                if mid not in ordered:
+                    ordered.append(mid)
+            if ordered:
+                return ordered
+    except Exception:
+        pass
+    return fallback_list
+
 def invoke_with_fallback(prompt_text, temperature=0.1):
     key = get_api_key()
     if not key:
         return None, "MISSING_KEY"
+    models = get_candidate_models(key)
     last_err = None
-    for model_name in GROQ_MODELS:
+    for model_name in models:
         try:
             llm = ChatGroq(groq_api_key=key, model_name=model_name, temperature=temperature)
             resp = llm.invoke(prompt_text)
@@ -866,7 +887,4 @@ st.markdown("""
   </div>
   <p class="foot-copy">
     &copy; 2026 PropLexis &nbsp;·&nbsp; Proprietary AI Compliance Infrastructure<br>
-    Powered by Groq AI &nbsp;·&nbsp; RAG &nbsp;·&nbsp; LangChain
-  </p>
-</div>
-""", unsafe_allow_html=True)
+    Powered by
