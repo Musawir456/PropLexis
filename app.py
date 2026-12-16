@@ -426,28 +426,28 @@ def make_pdf(res, fname):
     pdf = FPDF()
     pdf.add_page()
     pdf.set_auto_page_break(True, 15)
-    
+
     # Title (Changed em-dash to regular dash)
     pdf.set_font("Arial", "B", 20)
     pdf.set_text_color(124, 58, 237)
     pdf.cell(0, 14, "PropLexis - COMPLIANCE AUDIT REPORT", ln=True, align="C")
-    
+
     # Meta Info
     pdf.set_font("Arial", "", 10)
     pdf.set_text_color(120, 120, 120)
     pdf.cell(0, 7, safe_text(f"Document: {fname}"), ln=True, align="C")
     pdf.cell(0, 7, safe_text(f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M UTC')}"), ln=True, align="C")
     pdf.ln(4)
-    
+
     # Divider Line
     pdf.set_draw_color(124, 58, 237)
     pdf.line(10, pdf.get_y(), 200, pdf.get_y())
     pdf.ln(8)
-    
+
     # Metrics Loop
-    for lbl, val in [("Anomalies", res.get("anomalies", "-")), 
+    for lbl, val in [("Anomalies", res.get("anomalies", "-")),
                      ("Score", res.get("score", "-")),
-                     ("Confidence", res.get("confidence", "-")), 
+                     ("Confidence", res.get("confidence", "-")),
                      ("Risk", f"{res.get('risk_score', 0)}/100")]:
         pdf.set_font("Arial", "B", 11)
         pdf.set_text_color(124, 58, 237)
@@ -455,9 +455,9 @@ def make_pdf(res, fname):
         pdf.set_font("Arial", "", 11)
         pdf.set_text_color(30, 41, 59)
         pdf.cell(0, 8, safe_text(val), ln=True)
-    
+
     pdf.ln(4)
-    
+
     # Exceptions & Summary Loop (Changed em-dash to regular dash)
     for h, b in [("EXCEPTION 01 - " + str(res.get("exception_1_title", "")), res.get("exception_1_desc", "")),
                  ("EXCEPTION 02 - " + str(res.get("exception_2_title", "")), res.get("exception_2_desc", "")),
@@ -465,16 +465,16 @@ def make_pdf(res, fname):
         pdf.set_font("Arial", "B", 12)
         pdf.set_text_color(124, 58, 237)
         pdf.cell(0, 9, safe_text(h[:82]), ln=True)
-        
+
         pdf.set_draw_color(196, 181, 253)
         pdf.line(10, pdf.get_y(), 200, pdf.get_y())
         pdf.ln(3)
-        
+
         pdf.set_font("Arial", "", 10)
         pdf.set_text_color(30, 41, 59)
         pdf.multi_cell(0, 6, safe_text(b))
         pdf.ln(5)
-        
+
     return bytes(pdf.output())
 
 # ── NAVBAR ─────────────────────────────────────────────────────────────────────
@@ -483,7 +483,7 @@ st.markdown(f"""
 <div class="nav">
   <div class="nav-logo">
     <div class="logo-mark">⚖️</div>
-    <span class="logo-text">PropLexis<span>.ai</span></span>
+    <span class="logo-text">PropLexis</span>
   </div>
   <div class="nav-center">
     <button class="nav-btn {'active' if sec=='home' else ''}" onclick="void(0)">Home</button>
@@ -694,7 +694,7 @@ elif st.session_state.active_section == "audit":
                 st.markdown("<br>",unsafe_allow_html=True)
                 st.download_button("📥 Download PDF Report",
                     data=make_pdf(res,uploaded.name),
-                    file_name=f"PropLexisAI_{uploaded.name}.pdf",
+                    file_name=f"PropLexis_{uploaded.name}.pdf",
                     mime="application/pdf",use_container_width=True)
 
     with cc:
