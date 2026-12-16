@@ -1,7 +1,9 @@
 import os
-import streamlit as st
-import json, io, requests
+import io
+import json
+import requests
 from datetime import datetime
+import streamlit as st
 from langchain_groq import ChatGroq
 from PyPDF2 import PdfReader
 from fpdf import FPDF
@@ -45,7 +47,6 @@ html,body,[data-testid="stAppViewContainer"]{
         #0A0A0F!important;
 }
 
-/* ── ANIMATED GRID BG ── */
 [data-testid="stAppViewContainer"]::before{
     content:'';
     position:fixed;top:0;left:0;right:0;bottom:0;
@@ -56,7 +57,6 @@ html,body,[data-testid="stAppViewContainer"]{
     pointer-events:none;z-index:0;
 }
 
-/* ── NAV ── */
 .nav{
     display:flex;justify-content:space-between;align-items:center;
     padding:1.2rem 0;
@@ -76,7 +76,6 @@ html,body,[data-testid="stAppViewContainer"]{
     font-family:'Syne',sans-serif;font-size:1.25rem;
     font-weight:800;color:#E8E4F0;letter-spacing:-.4px;
 }
-.logo-text span{color:#8B5CF6;}
 .nav-center{display:flex;align-items:center;gap:.2rem;}
 .nav-btn{
     background:transparent;border:none;
@@ -110,7 +109,6 @@ html,body,[data-testid="stAppViewContainer"]{
 }
 .cta:hover{background:#6D28D9;box-shadow:0 4px 20px rgba(124,58,237,.5);}
 
-/* ── HERO ── */
 .hero{
     text-align:center;
     padding:2rem 0 5rem;
@@ -167,7 +165,6 @@ html,body,[data-testid="stAppViewContainer"]{
 }
 .btn-ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(124,58,237,.3);}
 
-/* ── STATS ── */
 .stats-row{
     display:inline-flex;
     border:1px solid rgba(255,255,255,.06);
@@ -180,7 +177,6 @@ html,body,[data-testid="stAppViewContainer"]{
 .s-n{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#E8E4F0;display:block;letter-spacing:-1px;}
 .s-l{font-size:.68rem;color:rgba(232,228,240,.28);font-weight:600;text-transform:uppercase;letter-spacing:.8px;margin-top:4px;display:block;}
 
-/* ── SECTION HEADER ── */
 .sec-label{
     display:inline-block;color:#8B5CF6;font-size:.68rem;
     font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:.7rem;
@@ -192,7 +188,6 @@ html,body,[data-testid="stAppViewContainer"]{
 .sec-sub{color:rgba(232,228,240,.38);font-size:.95rem;line-height:1.7;}
 .hr{border:none;border-top:1px solid rgba(255,255,255,.055);margin:5.5rem 0;}
 
-/* ── FEATURE CARDS ── */
 .card{
     background:rgba(255,255,255,.014);
     border:1px solid rgba(255,255,255,.07);
@@ -230,7 +225,6 @@ html,body,[data-testid="stAppViewContainer"]{
     padding:3px 9px;border-radius:5px;letter-spacing:.5px;
 }
 
-/* ── STEPS ── */
 .step{
     display:flex;gap:1.6rem;padding:1.8rem;
     background:rgba(255,255,255,.014);
@@ -248,7 +242,6 @@ html,body,[data-testid="stAppViewContainer"]{
 .step-t{font-weight:600;color:#E8E4F0;font-size:.95rem;margin-bottom:4px;}
 .step-d{color:rgba(232,228,240,.38);font-size:.84rem;line-height:1.6;}
 
-/* ── PRICING ── */
 .price{
     background:rgba(255,255,255,.014);
     border:1px solid rgba(255,255,255,.07);
@@ -278,7 +271,6 @@ html,body,[data-testid="stAppViewContainer"]{
 .p-list li:last-child{border:none;}
 .ck{color:#8B5CF6;font-weight:700;flex-shrink:0;}
 
-/* ── TOOL AREA ── */
 .toolbox{
     background:rgba(124,58,237,.04);
     border:1px solid rgba(124,58,237,.14);
@@ -290,7 +282,6 @@ html,body,[data-testid="stAppViewContainer"]{
     background:linear-gradient(90deg,transparent,rgba(124,58,237,.8),rgba(167,139,250,.5),transparent);
 }
 
-/* ── METRICS ── */
 .metric{
     background:rgba(124,58,237,.08);
     border:1px solid rgba(124,58,237,.18);
@@ -299,25 +290,21 @@ html,body,[data-testid="stAppViewContainer"]{
 .m-val{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;color:#E8E4F0;display:block;}
 .m-lbl{color:rgba(232,228,240,.32);font-size:.68rem;text-transform:uppercase;letter-spacing:.8px;font-weight:600;margin-top:4px;display:block;}
 
-/* ── RISK BAR ── */
 .riskwrap{margin:1.3rem 0;}
 .riskhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
 .riskbg{background:rgba(255,255,255,.06);border-radius:9999px;height:7px;overflow:hidden;}
 .riskfill{height:100%;border-radius:9999px;background:linear-gradient(90deg,#10b981 0%,#f59e0b 55%,#ef4444 100%);transition:width 1.2s cubic-bezier(.4,0,.2,1);}
 
-/* ── EXEC SUMMARY ── */
 .execbox{
     background:rgba(124,58,237,.06);
     border:1px solid rgba(124,58,237,.15);
     border-radius:14px;padding:1.6rem;margin-top:1.3rem;
 }
 
-/* ── CHAT ── */
 .cu{background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.22);border-radius:12px 12px 3px 12px;padding:11px 15px;color:#E8E4F0;font-size:.855rem;margin-bottom:8px;line-height:1.55;}
 .ca{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:12px 12px 12px 3px;padding:11px 15px;color:rgba(232,228,240,.65);font-size:.855rem;margin-bottom:8px;line-height:1.55;}
 .chat-empty{background:rgba(255,255,255,.015);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:2.5rem;text-align:center;}
 
-/* ── FOUNDER ── */
 .founder{
     background:rgba(124,58,237,.04);
     border:1px solid rgba(255,255,255,.06);
@@ -349,17 +336,14 @@ html,body,[data-testid="stAppViewContainer"]{
 }
 .soc:hover{background:rgba(124,58,237,.14);border-color:rgba(124,58,237,.36);color:#A78BFA!important;transform:translateY(-2px);}
 
-/* ── FOOTER ── */
 .foot{padding:2.5rem 0 2rem;border-top:1px solid rgba(255,255,255,.05);text-align:center;}
 .foot-links{display:flex;justify-content:center;gap:2rem;margin-bottom:1rem;flex-wrap:wrap;}
 .foot-link{color:rgba(232,228,240,.25);text-decoration:none;font-size:.8rem;transition:color .2s;}
 .foot-link:hover{color:#A78BFA;}
 .foot-copy{color:rgba(232,228,240,.13);font-size:.75rem;line-height:1.9;}
 
-/* ── SECTION TRANSITION ── */
 .section-wrap{animation:fadeup .4s ease both;}
 
-/* ── STREAMLIT ── */
 .stFileUploader>div{background:rgba(124,58,237,.04)!important;border:1.5px dashed rgba(124,58,237,.28)!important;border-radius:12px!important;transition:all .2s!important;}
 .stFileUploader>div:hover{border-color:rgba(124,58,237,.5)!important;background:rgba(124,58,237,.07)!important;}
 .stSelectbox>div>div{background:rgba(255,255,255,.025)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:9px!important;color:#E8E4F0!important;}
@@ -372,10 +356,8 @@ html,body,[data-testid="stAppViewContainer"]{
 </style>
 """, unsafe_allow_html=True)
 
-# ── SVG ICONS ─────────────────────────────────────────────────────────────────
-EM='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>'
+EM = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>'
 
-# ── HELPERS ───────────────────────────────────────────────────────────────────
 def extract_text(file):
     if file.name.lower().endswith(".pdf"):
         reader = PdfReader(io.BytesIO(file.read()))
@@ -581,7 +563,6 @@ def make_pdf(res, fname):
 
     return bytes(pdf.output())
 
-# ── NAVBAR ─────────────────────────────────────────────────────────────────────
 sec = st.session_state.active_section
 st.markdown(f"""
 <div class="nav">
@@ -605,22 +586,23 @@ st.markdown(f"""
 n1, n2, n3, n4, n5 = st.columns([1, 1, 1, 1, 4])
 with n1:
     if st.button("🏠 Home", use_container_width=True):
-        st.session_state.active_section = "home"; st.rerun()
+        st.session_state.active_section = "home"
+        st.rerun()
 with n2:
     if st.button("✨ Features", use_container_width=True):
-        st.session_state.active_section = "features"; st.rerun()
+        st.session_state.active_section = "features"
+        st.rerun()
 with n3:
     if st.button("⚡ Run Audit", use_container_width=True):
-        st.session_state.active_section = "audit"; st.rerun()
+        st.session_state.active_section = "audit"
+        st.rerun()
 with n4:
     if st.button("💰 Pricing", use_container_width=True):
-        st.session_state.active_section = "pricing"; st.rerun()
+        st.session_state.active_section = "pricing"
+        st.rerun()
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-# ══════════════════════════════════════════════════════════════════════════════
-# HOME
-# ══════════════════════════════════════════════════════════════════════════════
 if st.session_state.active_section == "home":
     st.markdown("""
     <div class="section-wrap">
@@ -691,9 +673,6 @@ if st.session_state.active_section == "home":
     </div>
     """, unsafe_allow_html=True)
 
-# ══════════════════════════════════════════════════════════════════════════════
-# FEATURES
-# ══════════════════════════════════════════════════════════════════════════════
 elif st.session_state.active_section == "features":
     st.markdown("""
     <div class="section-wrap">
@@ -717,9 +696,6 @@ elif st.session_state.active_section == "features":
         with (c1 if i % 2 == 0 else c2):
             st.markdown(f'<div class="card"><div class="card-icon">{icon}</div><p class="card-title">{title}</p><p class="card-desc">{desc}</p><span class="card-tag">{tag}</span></div><br>', unsafe_allow_html=True)
 
-# ══════════════════════════════════════════════════════════════════════════════
-# AUDIT
-# ══════════════════════════════════════════════════════════════════════════════
 elif st.session_state.active_section == "audit":
     st.markdown("""
     <div class="section-wrap">
@@ -826,9 +802,6 @@ elif st.session_state.active_section == "audit":
 
     st.markdown('</div>', unsafe_allow_html=True)
 
-# ══════════════════════════════════════════════════════════════════════════════
-# PRICING
-# ══════════════════════════════════════════════════════════════════════════════
 elif st.session_state.active_section == "pricing":
     st.markdown("""
     <div class="section-wrap">
@@ -877,7 +850,6 @@ elif st.session_state.active_section == "pricing":
           </ul>
         </div>""", unsafe_allow_html=True)
 
-# ── FOOTER ─────────────────────────────────────────────────────────────────────
 st.markdown("""
 <br><br>
 <div class="foot">
@@ -887,4 +859,7 @@ st.markdown("""
   </div>
   <p class="foot-copy">
     &copy; 2026 PropLexis &nbsp;·&nbsp; Proprietary AI Compliance Infrastructure<br>
-    Powered by
+    Powered by Groq AI &nbsp;·&nbsp; RAG &nbsp;·&nbsp; LangChain
+  </p>
+</div>
+""", unsafe_allow_html=True)
