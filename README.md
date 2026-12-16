@@ -1,10 +1,10 @@
 <div align="center">
-  <img src="Image_ibdbx9ibdbx9ibdb.png" alt="Auditly AI Logo" width="200">
-  <h1>🚀 Auditly AI: Enterprise Intelligence</h1>
+  <img src="Image_ibdbx9ibdbx9ibdb.png" alt="PropLexis Logo" width="200">
+  <h1>🚀 PropLexis: Enterprise Intelligence</h1>
 </div>
 
 
-# ⚖️ Auditly AI — Risk & Compliance Engine for Fintech & Trading Firms
+# ⚖️ PropLexis — Risk & Compliance Engine for Fintech & Trading Firms
 
 <div align="center">
 
@@ -42,9 +42,9 @@
 
 ## 🧠 Overview
 
-Legal contract review is slow, expensive, and prone to human error. **Auditly AI** eliminates that bottleneck by leveraging **LLaMA 3.3** via Groq Cloud to automatically audit complex legal documents in seconds.
+Legal contract review is slow, expensive, and prone to human error. **PropLexis** eliminates that bottleneck by leveraging **LLaMA 3.3** via Groq Cloud to automatically audit complex legal documents in seconds.
 
-Upload a PDF contract and Auditly AI instantly identifies:
+Upload a PDF contract and PropLexis instantly identifies:
 
 | | Finding |
 |---|---|
@@ -226,7 +226,7 @@ http://localhost:8501
 <div align="center">
 
 **Abdul Musawir**
-*Founder & CEO — Auditly AI*
+*Founder & CEO — PropLexis*
 *AI/ML Engineer & Data Scientist
 🎓 BS Internet of Things (IoT) — Superior University, Lahore
 🎯 Focus: AI Business Automation · Legal Tech · Scalable Tech Startups
@@ -251,7 +251,7 @@ Contributions from developers and legal experts are welcome to make document aud
 
 <div align="center">
 
-⭐ **If Auditly AI helped you, please give it a star!** ⭐
+⭐ **If PropLexis helped you, please give it a star!** ⭐
 
 *Built with ❤️ by Abdul Musawir — Superior University, Lahore*
 
