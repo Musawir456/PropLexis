@@ -6,7 +6,7 @@ from PyPDF2 import PdfReader
 from fpdf import FPDF
 
 st.set_page_config(
-    page_title="Auditly.ai | AI Compliance Engine",
+    page_title="PropLexis | AI Compliance Engine",
     page_icon="⚖️",
     layout="wide",
     initial_sidebar_state="collapsed"
@@ -397,7 +397,7 @@ def run_audit(text, scope):
                 "exception_1_desc":"Add GROQ_API_KEY in Streamlit Cloud → Settings → Secrets.",
                 "exception_2_title":"Pipeline Fault","exception_2_desc":"Engine failed to start.",
                 "summary":"Execution terminated. Add your API key to proceed."}
-    prompt=f"""You are the core AI Risk Engine of Auditly.ai.
+    prompt=f"""You are the core AI Risk Engine of PropLexis.
 Audit under '{scope}'. Find top 2 critical vulnerabilities.
 Reply ONLY raw JSON no markdown:
 {{"anomalies":"2 Critical","score":"94 / 100","confidence":"98.4%",
@@ -430,7 +430,7 @@ def make_pdf(res, fname):
     # Title (Changed em-dash to regular dash)
     pdf.set_font("Arial", "B", 20)
     pdf.set_text_color(124, 58, 237)
-    pdf.cell(0, 14, "AUDITLY.AI - COMPLIANCE AUDIT REPORT", ln=True, align="C")
+    pdf.cell(0, 14, "PropLexis - COMPLIANCE AUDIT REPORT", ln=True, align="C")
     
     # Meta Info
     pdf.set_font("Arial", "", 10)
@@ -483,7 +483,7 @@ st.markdown(f"""
 <div class="nav">
   <div class="nav-logo">
     <div class="logo-mark">⚖️</div>
-    <span class="logo-text">Auditly<span>.ai</span></span>
+    <span class="logo-text">PropLexis<span>.ai</span></span>
   </div>
   <div class="nav-center">
     <button class="nav-btn {'active' if sec=='home' else ''}" onclick="void(0)">Home</button>
@@ -582,7 +582,7 @@ if st.session_state.active_section == "home":
     <div class="founder">
       <div class="f-av">👨‍💻</div>
       <h2 class="f-name">Abdul Musawir</h2>
-      <p class="f-role">Founder · AI/ML Engineer · Auditly.ai</p>
+      <p class="f-role">Founder · AI/ML Engineer · PropLexis</p>
       <p class="f-bio">AI/ML Engineer specialising in Agentic AI, RAG pipelines, and autonomous compliance engineering. Building production AI that solves real enterprise problems.</p>
       <div class="socials">
         <a href="mailto:mswr993@gmail.com" class="soc">{EM}&nbsp;Contact</a>
@@ -694,7 +694,7 @@ elif st.session_state.active_section == "audit":
                 st.markdown("<br>",unsafe_allow_html=True)
                 st.download_button("📥 Download PDF Report",
                     data=make_pdf(res,uploaded.name),
-                    file_name=f"AuditlyAI_{uploaded.name}.pdf",
+                    file_name=f"PropLexisAI_{uploaded.name}.pdf",
                     mime="application/pdf",use_container_width=True)
 
     with cc:
@@ -782,7 +782,7 @@ st.markdown("""
     <a href="#" class="foot-link">Privacy</a>
   </div>
   <p class="foot-copy">
-    &copy; 2026 Auditly.ai &nbsp;·&nbsp; Proprietary AI Compliance Infrastructure<br>
+    &copy; 2026 PropLexis &nbsp;·&nbsp; Proprietary AI Compliance Infrastructure<br>
     Powered by LLaMA 3.3 70B &nbsp;·&nbsp; RAG &nbsp;·&nbsp; Groq Cloud
   </p>
 </div>
